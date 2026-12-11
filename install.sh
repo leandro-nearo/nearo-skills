@@ -19,7 +19,7 @@ if [[ -n "${BASH_SOURCE[0]:-}" ]]; then
 else
   repo_dir="$(mktemp -d)"
   trap 'rm -rf -- "$repo_dir"' EXIT
-  curl -qfsSL https://github.com/leandro-nearo/agent-skills/archive/refs/heads/main.tar.gz |
+  curl -qfsSL https://github.com/leandro-nearo/nearo-skills/archive/refs/heads/main.tar.gz |
     tar -xz -C "$repo_dir" --strip-components=1
 fi
 
