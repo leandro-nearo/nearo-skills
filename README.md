@@ -4,6 +4,7 @@
 - [likeimfive](skills/likeimfive/SKILL.md) explica mudanças no código, bugs e decisões técnicas em linguagem simples, sem exigir conhecimento do projeto.
 - [noslop](skills/noslop/SKILL.md) ajuda a questionar premissas, seguir os padrões do projeto e fazer a menor mudança que resolve o problema.
 - [parallel-safe](skills/parallel-safe/SKILL.md) orienta o trabalho simultâneo no mesmo repositório e ajuda a preservar as alterações de outras pessoas e agentes.
+- [retro-environments](skills/retro-environments/SKILL.md) orienta a criação de cenários 3D retrô para jogos, da construção de mapas e modelos à iluminação e à renderização.
 
 ## Instalar ou atualizar
 
