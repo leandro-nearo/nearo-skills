@@ -34,7 +34,7 @@ Build each asset around its silhouette, real-world purpose, expected viewing dis
 - Start with simple boxes, planes, low-sided cylinders, and extruded profiles. Add geometry only where it changes a visible silhouette, creates meaningful depth, supports animation, or provides interaction.
 - Use real or plausible dimensions for doors, stairs, vehicles, shelves, windows, furniture, railings, and buildings. Anchor sizes to the player and existing project units. Deliberately impossible scale is valid for surreal environments; accidental inconsistencies are not.
 - Model meaningful architectural recesses and protrusions: window frames, entry alcoves, porch posts, balcony slabs, roof overhangs, steps, door jambs, and thresholds. Avoid completely flat textured facades when the camera can approach them.
-- Represent small details such as brick mortar, bolts, labels, panel seams, and fine wood grain in textures rather than individual meshes. Use simple geometry or alpha-cutout cards for thin railings, foliage, and distant complex details as appropriate.
+- Represent small details such as brick mortar, bolts, labels, panel seams, and fine wood grain in textures rather than individual meshes. Use simple geometry or alpha-cutout cards for thin railings and distant complex details as appropriate.
 - Use few segments on curved objects and retain a recognizable silhouette. Flat or hard normals suit planar architecture; selective smoothing suits curved forms. Do not make every object visibly triangulated.
 - Build props with meaningful variation in shape and color instead of indiscriminately adding random noise or damage. A clean, functioning object can still look retro.
 - Keep modular pivots, origins, scale, UVs, and transforms consistent. Use simple collision primitives or compound colliders when possible. Keep visual complexity separate from collision complexity.
@@ -54,7 +54,80 @@ Aim for reduced-resolution photographic surfaces, not merely solid-colored polyg
 - Use simple cutout textures for vegetation and suitable thin details. Check transparent edges, alpha coverage, depth sorting, and distant readability. Do not place flat opaque rectangles where a cutout is expected.
 - Never substitute uniform screen noise for actual surface detail. Texture grain belongs to the material; screen grain is a separate optional rendering treatment.
 
-## 5. Map construction and environmental composition
+## 5. Vegetation and Organic Geometry
+
+Target grounded retro realism, not stylized low-poly
+or voxel vegetation.
+
+- Simplify geometric complexity without simplifying
+  the natural silhouette of organic objects.
+
+- Use photographic or photograph-like foliage textures
+  with alpha cutouts to represent leaves, needles,
+  branches, grass, and small plants.
+
+- Never represent foliage using large opaque green
+  polygons, solid geometric crowns, flat discs,
+  or generic stacked cones.
+
+- Construct foliage from intersecting and overlapping
+  textured cards with varied sizes, angles, orientations,
+  and vertical distribution.
+
+- Ensure foliage cards remain convincing from normal
+  gameplay viewing angles, including from above and below.
+
+- Use tapered trunks with subtle irregularities,
+  plausible branch attachments, and correctly scaled
+  bark textures.
+
+- Do not use wood plank textures as tree bark.
+
+- Preserve natural asymmetry, irregular silhouettes,
+  gaps, overlapping branches, and variations in density.
+
+- Create a small reusable set of tree variants instead
+  of repeating one identical model across the map.
+
+- Distribute vegetation according to natural growth
+  patterns rather than uniform spacing and rotation.
+
+- Use alpha clipping, double-sided rendering, and
+  distance filtering where appropriate.
+
+- Prefer existing suitable textures and reusable
+  foliage atlases over complex procedural geometry.
+
+- If suitable foliage textures are unavailable,
+  do not silently substitute opaque polygonal leaves.
+
+- Validate vegetation at close, medium, and long
+  distances using the actual gameplay camera.
+
+- Inspect the result without fog or post-processing.
+  Reject assets that only look acceptable when obscured
+  by atmospheric effects.
+
+## 6. Visual Fidelity over Geometric Simplicity
+
+Low poly is a technical constraint, not a visual style
+by itself.
+
+Simplify the mesh, not the identity of the object.
+
+Preserve realistic proportions, material characteristics,
+natural silhouettes, and recognizable structural details.
+
+Use textures to recover visual complexity lost through
+geometry simplification.
+
+Reject assets that resemble placeholders, Minecraft,
+stylized low-poly asset packs, or primitive geometry
+with generic textures applied to them.
+
+Never trade visual coherence for faster implementation.
+
+## 7. Map construction and environmental composition
 
 Design a believable, playable place before decorating it. A map is more than a collection of props.
 
@@ -72,7 +145,7 @@ Design a believable, playable place before decorating it. A map is more than a c
 - Place focal objects and landmarks according to the route. Avoid procedural scattering that blocks movement or hides interactions.
 - For large or surreal structures, use human-scale doors, stairs, handrails, or props to communicate scale. Repeated monumental forms, long sightlines, and negative space can establish awe without horror decoration.
 
-## 6. Lighting, atmosphere, and weather
+## 8. Lighting, atmosphere, and weather
 
 Select the mood according to the scene's purpose. Preserve the same modeling and texturing language across different moods.
 
@@ -84,7 +157,7 @@ Select the mood according to the scene's purpose. Preserve the same modeling and
 - Rain, wind, drifting particles, or wet surfaces are optional. Use lightweight systems, coherent direction and scale, and appropriate sound where available. Weather is not a substitute for scene design.
 - If audio is within scope, support the environment with understated contextual ambience: wind, insects, distant traffic, room tone, fluorescent hum, or ventilation. Silence can be intentional. Do not add stingers, unsettling drones, or jumpscares unless requested.
 
-## 7. Retro rendering
+## 9. Retro rendering
 
 Apply a consistent retro presentation at the rendering layer. Keep it configurable and distinct from asset authoring.
 
@@ -95,7 +168,7 @@ Apply a consistent retro presentation at the rendering layer. Keep it configurab
 - Avoid modern cinematic bloom, excessive depth of field, glossy screen-space effects, or high-contrast grading that fights the low-fidelity aesthetic. Do not disable existing gameplay-critical rendering features just for authenticity.
 - Verify stability during player movement: thin lines, foliage, distant geometry, pixelated edges, and interaction prompts must remain sufficiently legible. Expose meaningful settings through existing configuration mechanisms when applicable.
 
-## 8. Production speed and asset reuse
+## 10. Production speed and asset reuse
 
 Choose the fastest method that reaches the intended look without sacrificing gameplay or making future maps harder to build.
 
@@ -108,7 +181,7 @@ Choose the fastest method that reaches the intended look without sacrificing gam
 - Never overwrite unrelated assets or global settings casually. Inspect current changes, avoid editing files owned by parallel work, and isolate new scene-specific assets when practical. Integrate shared changes narrowly.
 - Stop adding detail when the model reads correctly from the player camera and further refinement does not improve gameplay, silhouette, material identity, or mood. Avoid unnecessary custom shaders, dependencies, high-resolution textures, and decorative systems.
 
-## 9. Validate before finishing
+## 11. Validate before finishing
 
 Use the engine's available scene preview, game view, test run, screenshot, or inspection tools. Verify at the actual player camera and target render settings when possible.
 
@@ -122,6 +195,6 @@ Use the engine's available scene preview, game view, test run, screenshot, or in
 
 Fix concrete problems within scope. If previewing, testing, or profiling is unavailable, state exactly what was not verified. Do not invent screenshot reviews, performance measurements, or visual approval.
 
-## 10. Completion
+## 12. Completion
 
 When implementing, provide a short summary of the environment or assets actually created, reusable pieces added, important visual decisions, validation performed, and any remaining limitations. Do not turn the final response into an exhaustive list of files or generic art theory. When asked only for design or review, give actionable changes tied to the specific scene and prioritize the highest-impact improvements.
