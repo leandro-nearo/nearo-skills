@@ -6,6 +6,7 @@
 - [noslop](skills/noslop/SKILL.md) ajuda a questionar premissas, seguir os padrões do projeto e fazer a menor mudança que resolve o problema.
 - [parallel-safe](skills/parallel-safe/SKILL.md) orienta o trabalho simultâneo no mesmo repositório e ajuda a preservar as alterações de outras pessoas e agentes.
 - [retro-environments](skills/retro-environments/SKILL.md) orienta a criação de cenários 3D retrô para jogos, da construção de mapas e modelos à iluminação e à renderização.
+- [trim-pr](skills/trim-pr/SKILL.md) enxuga PRs grandes demais ou fora do escopo, mantém só o que foi pedido e segue os padrões do projeto.
 
 ## Instalar ou atualizar
 
